@@ -30,3 +30,14 @@ test('inlined object', () => {
     ({ YhxvC: "default" }).YhxvC;
   `).toMatchInlineSnapshot(`"default";`);
 });
+
+// javascript-obfuscator >= 4.2.0 (#1334)
+test('optional call expression', () => {
+  expectJS(`
+    ({
+      IWNzv: function (a, b) {
+        return a?.(b);
+      }
+    }).IWNzv(fn, 1);
+  `).toMatchInlineSnapshot(`fn?.(1);`);
+});

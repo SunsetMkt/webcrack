@@ -120,10 +120,10 @@ export function inlineObjectProperties(
 /**
  * Inline function used in control flow flattening (that only returns an expression)
  * Example:
- * fn: `function (a, b) { return a(b) }`
- * caller: `fn(a, 1)`
- * ->
- * `a(1)`
+ * - `function fn(a) { return a + 2 }; fn(1)` -> `1 + 2`
+ * - `function fn(a, b) { return a(b) }; fn(a, 1)` -> `a(1)`
+ * - `function fn(a, b) { return a?.(b) }; fn(a, 1)` -> `a?.(1)`
+ * - `function fn(a, ...b) { return a(...b) }; fn(a, 1)` -> `a(1)`
  */
 export function inlineFunctionCall(
   fn: t.FunctionExpression | t.FunctionDeclaration,

@@ -42,11 +42,17 @@ export default {
         ),
       ]),
       // E.g. function (a, b, c) { return a(b, c) } with an arbitrary number of arguments
+      // E.g. function (a, b, c) { return a?.(b, c) } with an arbitrary number of arguments
       m.matcher<FunctionExpression>((node) => {
         return (
           t.isFunctionExpression(node) &&
           createFunctionMatcher(node.params.length, (...params) => [
-            m.returnStatement(m.callExpression(params[0], params.slice(1))),
+            m.returnStatement(
+              m.or(
+                m.callExpression(params[0], params.slice(1)),
+                m.optionalCallExpression(params[0], params.slice(1)),
+              ),
+            ),
           ]).match(node)
         );
       }),
